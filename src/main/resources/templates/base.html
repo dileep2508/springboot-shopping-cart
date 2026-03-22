@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+<meta charset="UTF-8">
+<title>Ecom Store</title>
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<!-- NAVBAR START -->
+	<nav class="navbar navbar-expand-lg bg-primary fixed-top navbar-dark">
+		<div class="container-fluid">
+
+			<!-- LOGO -->
+			<a class="navbar-brand" th:href="@{/}"> <i
+				class="fa-solid fa-cart-shopping"></i> Ecom Store
+			</a>
+
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+				<!-- LEFT MENU -->
+				<ul class="navbar-nav me-auto">
+
+					<th:block th:if="${user==null}">
+						<li class="nav-item"><a class="nav-link active"
+							th:href="@{/}"> <i class="fa-solid fa-house-user"></i> Home
+						</a></li>
+					</th:block>
+
+					<th:block th:unless="${user==null}">
+						<li class="nav-item" th:if="${user.role=='ROLE_ADMIN'}"><a
+							class="nav-link active" th:href="@{/admin}"> <i
+								class="fa-solid fa-house-user"></i> Home
+						</a></li>
+
+						<li class="nav-item" th:if="${user.role=='ROLE_USER'}"><a
+							class="nav-link active" th:href="@{/}"> <i
+								class="fa-solid fa-house-user"></i> Home
+						</a></li>
+					</th:block>
+
+
+
+					<li class="nav-item"><a class="nav-link active"
+						th:href="@{/products}"> Product </a></li>
+
+					<!-- CATEGORY -->
+					<li class="nav-item dropdown"><a
+						class="nav-link dropdown-toggle" href="#"
+						data-bs-toggle="dropdown"> Category </a>
+
+						<ul class="dropdown-menu">
+							<li th:each="c:${categorys}"><a class="dropdown-item"
+								th:href="@{/products(category=${c.name})}"> [[${c.name}]] </a></li>
+						</ul></li>
+
+				</ul>
+
+				<!-- RIGHT MENU -->
+				<ul class="navbar-nav ms-auto">
+
+					<!-- NOT LOGGED IN -->
+					<th:block th:if="${user == null}">
+
+						<li class="nav-item"><a class="nav-link active"
+							th:href="@{/signin}"> <i class="fa-solid fa-right-to-bracket"></i>
+								LOGIN
+						</a></li>
+
+						<li class="nav-item"><a class="nav-link active"
+							th:href="@{/register}"> REGISTER </a></li>
+
+					</th:block>
+
+					<!-- LOGGED IN -->
+					<th:block th:if="${user != null}">
+
+						<!-- USER CART -->
+						<th:block th:if="${user.role=='ROLE_USER'}">
+							<li class="nav-item"><a class="nav-link active"
+								th:href="@{/user/cart}"> <i
+									class="fa-solid fa-cart-shopping"></i> Cart [[${countCart}]]
+							</a></li>
+						</th:block>
+
+						<!-- USER DROPDOWN -->
+						<li class="nav-item dropdown"><a
+							class="nav-link dropdown-toggle active" href="#"
+							data-bs-toggle="dropdown"> <i class="fa-solid fa-user"></i>
+								[[${user.name}]]
+						</a>
+
+							<ul class="dropdown-menu">
+
+								<li th:if="${user.role=='ROLE_USER'}"><a
+									class="dropdown-item" th:href="@{/user/profile}"> Profile </a></li>
+
+								<li th:if="${user.role=='ROLE_ADMIN'}"><a
+									class="dropdown-item" th:href="@{/admin/profile}"> Profile
+								</a></li>
+
+								<li th:if="${user.role=='ROLE_USER'}"><a
+									class="dropdown-item" th:href="@{/user/user-orders}"> My
+										Orders </a></li>
+
+								<li><a class="dropdown-item" th:href="@{/logout}">
+										Logout </a></li>
+
+							</ul></li>
+
+					</th:block>
+
+				</ul>
+
+			</div>
+		</div>
+	</nav>
+	<!-- NAVBAR END -->
+
+
+	<!-- PAGE CONTENT -->
+	<div th:replace="${content}"></div>
+
+
+	<!-- START FOOTER -->
+	<div class="container-fluid p-2 bg-primary text-center text-white"
+		style="margin-top: 300px">
+		<p>E-commerstore.com</p>
+	</div>
+	<!-- END FOOTER -->
+
+	<!-- Jquery Validation Library -->
+	<script
+		src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.js"></script>
+		<script type="text/javascript" src="js/script.js"></script>
+		<script type="text/javascript" src="../js/script.js"></script>
+	<!-- End -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

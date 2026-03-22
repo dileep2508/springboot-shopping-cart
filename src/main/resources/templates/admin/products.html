@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>All Products</title>
+</head>
+
+<body>
+	<section>
+		<div class="container-fluid mt-1 p-5">
+			<div class="row">
+
+				<p class="text-center fs-4 mt-2">All Products</p>
+				<hr>
+
+				<a href="/admin" class="text-decoration-none mb-3"> <i
+					class="fa-solid fa-left-long"></i> Back
+				</a>
+
+				<!-- Success Message -->
+				<p th:if="${succMsg}" th:text="${succMsg}"
+					class="text-success fw-semibold mt-2"></p>
+
+				<!-- Error Message -->
+				<p th:if="${errorMsg}" th:text="${errorMsg}"
+					class="text-danger fw-semibold mt-2"></p>
+
+				<div th:if="${errorMsg}"
+					class="alert alert-danger mt-2 py-2 text-center fw-semibold">
+					<span th:text="${errorMsg}"></span>
+				</div>
+
+				<!-- Search -->
+				<div class="col-md-4 p-3">
+					<form action="/admin/search-order" method="get">
+						<div class="row">
+							<div class="col">
+								<input type="text" class="form-control" name="orderId"
+									placeholder="Enter order id">
+							</div>
+							<div class="col">
+								<button class="btn btn-primary">Search</button>
+							</div>
+						</div>
+					</form>
+				</div>
+
+				<!-- Table -->
+				<div class="card card-sh">
+					<div class="card-body">
+
+						<table class="table table-striped table-bordered">
+							<thead class="table-dark">
+								<tr>
+									<th scope="col">Sl No</th>
+									<th scope="col">Image</th>
+									<th scope="col">Title</th>
+									<th scope="col">Description</th>
+									<!-- FIXED -->
+									<th scope="col">Category</th>
+									<th scope="col">Price</th>
+									<th scope="col">Discount (%)</th>
+									<th scope="col">Discount Price</th>
+									<th scope="col">Status</th>
+									<th scope="col">Stock</th>
+									<th scope="col">Action</th>
+								</tr>
+							</thead>
+
+							<tbody>
+								<tr th:each="p,c : ${products}">
+									<th scope="row">[[${c.count}]]</th>
+
+									<td><img th:src="@{'/img/product_img/' + ${p.image}}"
+										width="70" height="70"></td>
+
+									<td>[[${p.title}]]</td>
+									<td>[[${p.description}]]</td>
+									<td>[[${p.category}]]</td>
+									<td>₹ [[${p.price}]]</td>
+									<td>[[${p.discount}]] %</td>
+									<td>₹ [[${p.discountPrice}]]</td>
+
+									<td><span th:if="${p.isActive}" class="badge bg-success">Active</span>
+										<span th:unless="${p.isActive}" class="badge bg-danger">Inactive</span>
+									</td>
+
+									<td><span th:if="${p.stock > 0}"
+										class="text-success fw-bold"> [[${p.stock}]] </span> <span
+										th:if="${p.stock == 0}" class="text-danger fw-bold">
+											Out of Stock </span></td>
+
+									<td><a th:href="@{'/admin/editProducts/' + ${p.id}}"
+										class="btn btn-sm btn-primary"> <i
+											class="fa-solid fa-pen-to-square"></i> Edit
+									</a> <a th:href="@{'/admin/deleteProduct/' + ${p.id}}"
+										class="btn btn-sm btn-danger"
+										onclick="return confirm('Are you sure to delete?')"> <i
+											class="fa-solid fa-trash"></i> Delete
+									</a></td>
+								</tr>
+							</tbody>
+
+						</table>
+						<!-- start Pagination -->
+						<div class="row">
+							<div class="col-md-4">Total Product : [[${totalElements}]]</div>
+							<div class="col-md-6">
+
+								<nav aria-label="Page navigation example">
+									<ul class="pagination">
+										<li class="page-item"
+											th:classappend="${isFirst} ? 'disabled':''"><a
+											class="page-link"
+											th:href="@{'/admin/products?pageNo='+${pageNo-1}}"
+											aria-label="Previous"> <span aria-hidden="true">&laquo;</span>
+										</a></li>
+										<li th:each="i:${#numbers.sequence(1,totalPages)}"
+											class="page-item" th:classappend="${pageNo+1==i}?'active':''"><a
+											class="page-link"
+											th:href="@{'/admin/products?pageNo='+${i-1}}">[[${i}]]</a></li>
+
+										<li class="page-item"
+											th:classappend="${isLast} ? 'disabled':''"><a
+											class="page-link"
+											th:href="@{'/admin/products?pageNo='+${pageNo+1}}"
+											aria-label="Next"> <span aria-hidden="true">&raquo;</span>
+										</a></li>
+									</ul>
+								</nav>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>
